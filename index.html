@@ -106,7 +106,7 @@
   <main class="main">
 
     <!-- Hero Section -->
-    <section id="hero" class="hero section">
+    <section id="hero" class="hero section animated-bg">
 
       <div class="container">
         <div class="row g-0 align-items-center">
@@ -890,8 +890,8 @@
                         <a href="assets/img/portfolio/vilnius.jpg" class="glightbox" data-gallery="portfolio-gallery-development" data-glightbox="title: Exchange Life; description: Captured experiences from my Erasmus+ semester in Vilnius, Lithuania.">
                           <i class="bi bi-arrows-angle-expand"></i>
                         </a>
+                        <a href="portfolio-details.html">
                           <i class="bi bi-arrow-right"></i>
-                            <a href="portfolio-details.html">
                         </a>
                       </div>
                     </div>
@@ -912,8 +912,8 @@
                         <a href="assets/img/portfolio/portfolio-7.webp" class="glightbox" data-gallery="portfolio-gallery-photography" data-glightbox="title: Urban Architecture; description: Sed ut perspiciatis unde omnis iste natus error sit voluptatem.">
                           <i class="bi bi-arrows-angle-expand"></i>
                         </a>
+                        <a href="portfolio-details.html">
                           <i class="bi bi-arrow-right"></i>
-                            <a href="portfolio-details.html">
                         </a>
                       </div>
                     </div>
@@ -1383,35 +1383,64 @@
               <h3>Get In Touch</h3>
               <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
+              <form id="feedback-form" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+                 <div class="row gy-4">
+
+                  <!-- Name / Surname -->
+                   <div class="col-md-6">
+                     <input type="text" name="name" id="name" class="form-control" placeholder="Name" required="">
+                   </div>
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <input type="text" name="surname" id="surname" class="form-control" placeholder="Surname" required="">
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <!-- Email / Phone -->
+                  <div class="col-md-6">
+                    <input type="email" name="email" id="email" class="form-control" placeholder="Email" required="">
                   </div>
 
+                  <div class="col-md-6">
+                    <input type="tel" name="phone" id="phone" class="form-control" placeholder="Phone number" required="">
+                  </div>
+
+                   <!-- Address -->
+                   <div class="col-12">
+                    <input type="text" name="address" id="address" class="form-control" placeholder="Address" required="">
+                    </div>
+
+                  <!-- Rating questions (1–10) -->
+                  <div class="col-md-4">
+                    <label for="rating1" class="form-label">Course quality (1–10)</label>
+                    <input type="number" name="rating1" id="rating1" class="form-control" min="1" max="10" required="">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="rating2" class="form-label">Teacher (1–10)</label>
+                    <input type="number" name="rating2" id="rating2" class="form-control" min="1" max="10" required="">
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="rating3" class="form-label">Facilities (1–10)</label>
+                    <input type="number" name="rating3" id="rating3" class="form-control" min="1" max="10" required="">
+                  </div>
+
+                  <!-- 결과 출력 영역 -->
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <div id="form-results" class="mt-4"></div>
                   </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                  </div>
-
+                  <!-- 기본 템플릿이 쓰던 상태 메시지들 (숨겨만 두고 둠) -->
                   <div class="col-12 text-center">
                     <div class="loading">Loading</div>
                     <div class="error-message"></div>
                     <div class="sent-message">Your message has been sent. Thank you!</div>
 
-                    <button type="submit" class="btn">Send Message</button>
+                    <button type="submit" class="btn">Submit</button>
                   </div>
 
-                </div>
-              </form>
+            </div>
+          </form>
 
             </div>
           </div>
@@ -1419,6 +1448,15 @@
         </div>
 
       </div>
+<!-- Custom success popup -->
+<div id="form-popup" class="form-popup" aria-hidden="true">
+  <div class="form-popup-content">
+    <p>Form submitted successfully!</p>
+    <button type="button" id="popup-close" class="btn btn-sm btn-primary">
+      Close
+    </button>
+  </div>
+</div>
 
     </section><!-- /Contact Section -->
 
@@ -1465,14 +1503,19 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
+   <!-- Custom JS File for Lab 11 -->
+  <script src="assets/js/custom.js"></script>
+
   <!--Loader hide script-->
   <script>
   window.addEventListener('load', function () {
     document.body.classList.add('loaded');
   });
 </script>
-
+  <div class="shape-circle"></div>
+  
 </body>
+
 
 </html>
 

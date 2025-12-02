@@ -193,3 +193,39 @@ body.loaded .loader {
   }
 }
 
+/* Optional: Animated gradient background */
+.animated-bg {
+  background: linear-gradient(120deg, #ff5e5e, #ffce6b, #4a8bff);
+  background-size: 300% 300%;
+  animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Optional: Rotating floating circle shape */
+.shape-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255, 94, 94, 0.7);
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  animation: floatCircle 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatCircle {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-25px) rotate(15deg); }
+}
+
+.form-popup {
+  display: none;
+}
+.form-popup.show {
+  display: flex;
+}
