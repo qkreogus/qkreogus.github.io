@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<title>박대현 사랑하십니까 💕 (iOS)</title>
+<title>박대현을 사랑하십니까 💕</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
 
@@ -95,6 +95,7 @@
 
   .question {
     margin-top: 14px;
+    word-break: keep-all;
     font-size: clamp(24px, 6.5vw, 32px);
     color: #e0457b;
     line-height: 1.45;
@@ -141,6 +142,7 @@
   }
 
   #yesBtn {
+    white-space: nowrap;
     background: linear-gradient(135deg, #ff7eb3, #ff4f8b);
     color: #fff;
     box-shadow: 0 8px 20px rgba(255, 79, 139, 0.45);
@@ -247,9 +249,7 @@
 <div class="card" id="card">
   <div id="questionView">
     <div class="emoji-top">💗</div>
-    <h1 class="question">
-      박대현 <span class="age">(만 23세)</span><br>사랑하십니까?
-    </h1>
+    <h1 class="question" id="question">박대현을 사랑하십니까?</h1>
     <p class="sub">신중하게 골라주세요 🥺</p>
     <div class="buttons" id="buttons">
       <button id="yesBtn" type="button">예 💖</button>
@@ -277,6 +277,18 @@
   const resultView = document.getElementById('resultView');
   const againBtn = document.getElementById('againBtn');
   const toastEl = document.getElementById('toast');
+
+  /* ---------- 아니오 시도할 때마다 바뀌는 질문 ---------- */
+  const questionEl = document.getElementById('question');
+  const QUESTIONS = [
+    '박대현을 사랑하십니까?',
+    '박대현을 사랑 안하세요..?',
+    '박대현…. 사랑 안하시나요..?',
+    '정말요…? 진짜 사랑 안하세요…?',
+    '박대현… 이제 울 것 같아요…',
+    '박대현… 울어요…',
+    '……사랑…… 해주세요……'
+  ];
 
   /* ---------- 배경 하트 ---------- */
   const heartChars = ['💗', '💕', '💖', '💞', '🩷', '💘', '✨'];
@@ -372,6 +384,7 @@
     noBtn.style.top = best.y + 'px';
 
     escapes++;
+    questionEl.textContent = QUESTIONS[Math.min(escapes, QUESTIONS.length - 1)];
     noBtn.textContent = noTexts[escapes % noTexts.length];
     noBtn.classList.remove('wiggle');
     void noBtn.offsetWidth;
